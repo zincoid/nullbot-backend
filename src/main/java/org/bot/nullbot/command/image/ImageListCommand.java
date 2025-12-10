@@ -32,7 +32,7 @@ public class ImageListCommand implements Command
     }
 
     @Override
-    public Integer getAccess() { return 2; }
+    public Integer getAccess() { return 1; }
 
     @Override
     public String getHelp() {
