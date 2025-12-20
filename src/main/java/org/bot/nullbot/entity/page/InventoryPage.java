@@ -13,5 +13,6 @@ public class InventoryPage
     private List<InventoryPO> inventories;
     private long currentPage;
     private long totalPage;
+    private long total;
     private long pageSize;
 }
