@@ -49,16 +49,16 @@ const initChart = () => {
   const option = {
     title: {
       text: props.title || '',
-      left: 'center',
+      left: '4%',
       textStyle: {
-        fontSize: 16,
+        fontSize: 20,
         fontWeight: 'bold',
         color: '#ffffff',
       }
     },
     grid: {
       left: '3%',
-      right: '4%',
+      right: '3%',
       bottom: '10%',
       top: props.title ? '20%' : '10%',
       containLabel: true
@@ -106,7 +106,9 @@ const initChart = () => {
           color: gradientColors.line
         },
         itemStyle: {
-          color: gradientColors.line
+          color: gradientColors.line,
+          borderColor: '#fff',
+          borderWidth: 1
         },
         emphasis: {
           focus: 'series',
@@ -129,9 +131,13 @@ const initChart = () => {
       }
     ],
     tooltip: {
+      backgroundColor: '#121212',
       trigger: 'axis',
       axisPointer: {
         type: 'line'
+      },
+      textStyle: {
+        color: '#fff'
       }
     }
   }
