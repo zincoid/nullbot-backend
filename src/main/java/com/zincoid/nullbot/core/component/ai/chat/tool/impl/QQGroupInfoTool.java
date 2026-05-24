@@ -23,10 +23,10 @@ public class QQGroupInfoTool implements Tool {
         ObjectNode params = objectMapper.createObjectNode();
         params.put("type", "object");
         ObjectNode props = objectMapper.createObjectNode();
-        ObjectNode groupIdProp = objectMapper.createObjectNode();
-        groupIdProp.put("type", "string");
-        groupIdProp.put("description", "群号(可选参数,不设置时查询本群)");
-        props.set("groupId", groupIdProp);
+        ObjectNode idProp = objectMapper.createObjectNode();
+        idProp.put("type", "string");
+        idProp.put("description", "群号(可选参数,不设置时查询本群)");
+        props.set("id", idProp);
         params.set("properties", props);
         return new ToolDef("qq_group_info", "查询QQ群信息", params);
     }
@@ -40,10 +40,12 @@ public class QQGroupInfoTool implements Tool {
     public String execute(String jsonArgs) {
         try {
             JsonNode root = objectMapper.readTree(jsonArgs);
-            Long groupId = root.path("groupId").asLong(0L);
+            Long groupId = root.path("id").asLong(0L);
             if (groupId == 0) groupId = BotCtxUtil.getGroupId();
             Bot bot = BotCtxUtil.getBot();
-            return bot.getGroupInfo(groupId, true).toString();
+            String groupInfo = bot.getGroupInfo(groupId, true).toString();
+            String groupUsers = bot.getGroupMemberList(groupId).toString();
+            return "群信息: " + groupInfo + " 群成员: " + groupUsers;
         } catch (Exception e) {
             return "错误: " + e.getMessage();
         }
