@@ -1,15 +1,14 @@
-# NullBot
+# NullBot QQ 机器人后端
 
-NullBot 是一个基于 Spring Boot 和 Shiro 框架的 QQ 群聊机器人，支持丰富的娱乐、管理与 AI 对话功能。后端提供 REST API + STOMP WebSocket 供管理前端使用。
+NullBot 是一个基于 Spring Boot 和 Shiro 框架的 QQ 群聊机器人，支持丰富的娱乐、管理与 AI 对话功能。后端通过 REST API 和 STOMP WebSocket 向管理前端及桌面监控提供服务。
 
-## GitHub & Console
+[管理前端](https://github.com/Zincoid/nullbot-frontend) · [NullBot Monitor](https://github.com/Zincoid/nullbot-monitor)
+
+## GitHub
 
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-  <a href="https://github.com/Zincoid/NullBot-springboot">
+  <a href="https://github.com/Zincoid/nullbot-backend">
     <img src="https://img.shields.io/badge/View%20on%20GitHub-181717?logo=github&logoColor=white&style=for-the-badge" alt="GitHub">
-  </a>
-  <a href="https://nullbot.zincoid.online/">
-    <img src="https://img.shields.io/badge/Console-0088CC?style=for-the-badge" alt="控制台">
   </a>
 </div>
 
@@ -17,7 +16,7 @@ NullBot 是一个基于 Spring Boot 和 Shiro 框架的 QQ 群聊机器人，支
 
 - **AI 智能对话** -- 接入 DeepSeek API，支持多轮对话、长短期记忆、工具调用（表情包、语音、戳一戳等）
 - **语音合成 (TTS)** -- 文本转语音，支持多音色
-- **娱乐小游戏** -- 签到、抽卡、装备、签到、漂流瓶、猜图、 duel、养面包、娶群友等单人游戏；五子棋、黑白棋、战利品分配等多人匹配游戏
+- **娱乐小游戏** -- 签到、抽卡、装备、漂流瓶、猜图、 duel、养面包、娶群友等单人游戏；五子棋、黑白棋、战利品分配等多人匹配游戏
 - **图片/视频管理** -- 群聊图片与视频的分类存储、随机展示
 - **语录系统** -- 群聊精华语录的收藏与随机展示
 - **定时提醒** -- 一次性/周期性群内提醒
@@ -58,22 +57,22 @@ NullBot 是一个基于 Spring Boot 和 Shiro 框架的 QQ 群聊机器人，支
 1. 克隆仓库
 
     ```bash
-    git clone https://github.com/Zincoid/NullBot-springboot.git
-    cd NullBot-springboot
+    git clone https://github.com/Zincoid/nullbot-backend.git
+    cd nullbot-backend
     ```
 
 2. 配置数据库和机器人参数
 
     ```bash
-    cp src/main/resources/application-prod.yml.template src/main/resources/application-prod.yml
-    # 编辑 application-prod.yml 填写数据库连接、Shiro WebSocket 地址、AI API Key 等
+    cp src/main/resources/application-prod.yml.template src/main/resources/application-dev.yml
+    # 编辑 application-dev.yml 填写数据库连接、Shiro WebSocket 地址、AI API Key 等
     ```
 
 3. 编译运行
 
     ```bash
     mvn clean package -DskipTests
-    java -jar target/NullBot-springboot-0.0.1-SNAPSHOT.jar --spring.profiles.active=dev
+    java -jar target/nullbot-backend-2.2.6.jar --spring.profiles.active=dev
     ```
 
 ### Docker 部署
@@ -92,7 +91,7 @@ docker-compose up -d
 - `nullbot-backend` -- Spring Boot 应用，端口 8080
 - `nullbot-frontend` -- Nginx 管理前端，端口 80
 
-基础镜像 `nullbot-jre-chrome:21` 需预先通过 `Dockerfile.base` 构建（包含 JRE + Chrome + ChromeDriver + 中文字体）。
+容器运行这个版本的 JAR 需要 Java 27。现有 `Dockerfile.base` 基于 Java 21，部署前需更新运行镜像。
 
 ## 项目结构
 
@@ -161,7 +160,3 @@ QQ 消息 -> Shiro 监听器 -> 命令处理器 -> 处理链（注册 -> 权限 
 | `nullbot.ai.chat.default-prompt` | AI 默认人格提示词           |
 | `nullbot.file.storage.root`      | 文件存储根路径              |
 | `nullbot.web.jwt.*`              | JWT 密钥与有效期配置         |
-
-## License
-
-[MIT](LICENSE)

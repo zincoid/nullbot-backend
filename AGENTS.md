@@ -12,7 +12,7 @@ Java code lives under `src/main/java/com/zincoid/nullbot`. Keep QQ commands in `
 - `mvn spring-boot:run -Dspring-boot.run.profiles=dev` runs locally with development configuration.
 - `docker compose up -d --build` builds and starts the configured service stack.
 
-Use JDK 21 and Maven 3.8+. Copy `application-prod.yml.template` to an ignored profile file such as `application-dev.yml`, then supply MySQL, Shiro/NapCat, JWT, AI, storage, and Chrome settings before running.
+Use JDK 27 and Maven 3.8+. Copy `application-prod.yml.template` to an ignored profile file such as `application-dev.yml`, then supply MySQL, Shiro/NapCat, JWT, AI, storage, and Chrome settings before running.
 
 ## Coding Style & Naming Conventions
 

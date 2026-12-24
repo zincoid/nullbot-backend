@@ -2,6 +2,7 @@ package com.zincoid.nullbot.core.module.system;
 
 import lombok.extern.slf4j.Slf4j;
 import com.zincoid.nullbot.NullBotApplication;
+import org.springframework.boot.system.ApplicationHome;
 import org.springframework.stereotype.Component;
 
 import java.io.*;
@@ -11,7 +12,6 @@ import java.io.*;
 public class Restarter {
 
     private static final String SCREEN_SESSION_NAME = "nullbot";
-    private static final String DEFAULT_JAR_PATH = "/root/Nullbot/target/NullBot-springboot-2.2.5-SNAPSHOT.jar";
     private static final String JAVA_BIN = "java";
 
     public void restart() {
@@ -21,7 +21,11 @@ public class Restarter {
 
     public void restartViaJar() {
         log.info("▽ [Restarter] 通过默认JAR路径重启应用...");
-        restartViaJar(DEFAULT_JAR_PATH);
+        File jar = new ApplicationHome(NullBotApplication.class).getSource();
+        if (jar == null || !jar.isFile() || !jar.getName().endsWith(".jar")) {
+            throw new IllegalStateException("未找到当前运行的 JAR，请指定 JAR 路径");
+        }
+        restartViaJar(jar.getAbsolutePath());
     }
 
     public void restartViaJar(String jarPath) {
@@ -33,8 +37,7 @@ public class Restarter {
                 throw new IllegalArgumentException("JAR文件不存在");
             }
             // 构建启动命令
-            String javaCmd = "%s -jar %s".formatted(JAVA_BIN, jarPath);
-            String[] runScreenCmd = {"screen", "-dmS", SCREEN_SESSION_NAME, "bash", "-c", javaCmd};
+            String[] runScreenCmd = {"screen", "-dmS", SCREEN_SESSION_NAME, JAVA_BIN, "-jar", new File(jarPath).getAbsolutePath()};
             // 启动新的进程
             log.info("▽ [Restarter] 将于3秒后重启...");
             Thread.sleep(3000);

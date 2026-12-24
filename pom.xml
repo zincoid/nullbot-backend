@@ -11,9 +11,9 @@
     </parent>
 
     <groupId>com.zincoid</groupId>
-    <artifactId>NullBot-springboot</artifactId>
+    <artifactId>nullbot-backend</artifactId>
     <version>2.2.6</version>
-    <name>NullBot-springboot</name>
+    <name>nullbot-backend</name>
     <description>NullBot developed by Zincoid</description>
 
     <url/>
